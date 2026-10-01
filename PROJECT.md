@@ -27,7 +27,8 @@
 | `src/share.ts` | QR dialog, copy link, PNG download (qrcode lib is lazy-loaded). |
 | `src/view.ts`, `src/dom.ts`, `src/env.d.ts` | View interface, DOM helpers, globals + page-flip type declarations. |
 | `vite.config.js` | `base: './'`, PDF content hash → `__PDF_VERSION__`, HTML placeholders, copies pdf.js data to `dist/pdfjs/`. |
-| `public/_headers`, `public/404.html` | Cloudflare cache headers; real 404 (prevents SPA fallback serving HTML for a missing PDF). |
+| `wrangler.jsonc` | Cloudflare deploy (Workers static assets): name `v-cat` (= URL in printed QRs — never rename), `assets.directory: ./dist`, `not_found_handling: 404-page`. |
+| `public/_headers`, `public/404.html` | Cache/security headers (honoured by Cloudflare); real 404 so a missing PDF isn't masked by an `index.html` fallback. |
 | `.github/workflows/deploy-github-pages.yml` | Build on push to `main`; deploys only if GitHub Pages is enabled. |
 
 ## 3. Stack & commands
@@ -41,6 +42,7 @@ Vite 8 (rolldown) · TypeScript 7 (`tsc` native) · pdfjs-dist 6 (legacy build) 
 | `npm run build` | `dist/` (no type-check, so hosting builds stay simple) |
 | `npm run preview` | serve `dist/` :4173 |
 | `npm run check` | `tsc --noEmit` |
+| `npm run deploy` | build + `npx wrangler@4 deploy` (needs `npx wrangler login` once per machine). Wrangler is deliberately not a devDependency (keeps installs light). |
 
 No automated test suite. Verified manually with headless Chrome (puppeteer) across phone/tablet/desktop sizes,
 touch, keyboard, zoom, QR decode, error states, sub-folder hosting.
@@ -71,5 +73,9 @@ touch, keyboard, zoom, QR decode, error states, sub-folder hosting.
 ## 6. Status & where to go next
 
 - Done: all requested features, responsive layout, fallbacks, error screens, Cloudflare/GitHub Pages config, README.
-- Not pushed / not deployed yet: repo is committed locally with `origin` → `github.com/Nk-kyuu/v-cat`.
+- **Live:** https://v-cat.tinysteps.workers.dev — Cloudflare Workers static assets, Worker `v-cat`, deployed with `npm run deploy`.
+  Cloudflare serves no HTTP range responses there, so pdf.js downloads the whole PDF before page 1 (loader shows %).
+- Wrangler's auto-setup (Oct 2026) tried to add `@cloudflare/vite-plugin` + SPA fallback; removed on purpose — don't re-add.
+- GitHub: `origin` → `github.com/Nk-kyuu/v-cat` returned "Repository not found" (not created yet or private without
+  local credentials); nothing pushed. Optional next step: connect the repo in Workers Builds for deploy-on-push.
 - Ideas (not requested): Open Graph cover image generated at build, text selection/search layer, PWA offline.

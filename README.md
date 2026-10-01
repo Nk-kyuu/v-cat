@@ -1,18 +1,21 @@
 # คู่มือแบบประเมิน VCAT — Flipbook
 
 เว็บอ่านหนังสือแบบพลิกหน้าจาก PDF ไฟล์เดียว เป็น static website (ไม่มี backend / database)
-deploy ฟรีได้ทั้ง Cloudflare Pages และ GitHub Pages
+deploy ฟรีได้ทั้ง Cloudflare และ GitHub Pages
+
+**เว็บออนไลน์อยู่ที่ https://v-cat.tinysteps.workers.dev** (Cloudflare)
 
 ```
 public/book.pdf     ← ไฟล์หนังสือ (เปลี่ยนไฟล์นี้ไฟล์เดียว)
 book.config.ts      ← ชื่อหนังสือ คำอธิบาย และ URL สำหรับ QR (ไม่บังคับ)
+wrangler.jsonc      ← ตั้งค่า deploy ขึ้น Cloudflare
 ```
 
 ## 1. เปลี่ยนหนังสือ
 
 1. วางไฟล์ PDF ใหม่ทับ `public/book.pdf` (ใช้ชื่อ `book.pdf` เหมือนเดิม)
 2. ถ้าชื่อหนังสือเปลี่ยน ให้แก้ `title` และ `description` ใน `book.config.ts`
-3. commit แล้ว push ขึ้น GitHub — เว็บจะ build และอัปเดตเองภายใน 1–2 นาที
+3. รัน `npm run deploy` — เว็บอัปเดตภายในไม่ถึงนาที (หรือ push ขึ้น GitHub ถ้าตั้ง deploy อัตโนมัติไว้ ดูข้อ 4)
 
 - URL ของเว็บไม่เปลี่ยน QR Code เดิมจึงใช้ได้ต่อ เพราะ QR ชี้ไปที่หน้าเว็บ ไม่ได้ชี้ไปที่ไฟล์ PDF
 - ผู้อ่านได้ไฟล์ใหม่ทันที (ระบบเติม `?v=…` ตามเนื้อหาไฟล์ให้ตอน build เบราว์เซอร์จึงไม่ใช้ไฟล์เก่าจาก cache)
@@ -38,17 +41,16 @@ npm run check      # ตรวจ TypeScript (ไม่บังคับ)
 
 ## 4. Deploy
 
-### Cloudflare Pages (แนะนำ)
+### Cloudflare (ใช้อยู่ตอนนี้)
 
-1. push โปรเจกต์ขึ้น GitHub
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → แท็บ **Pages** → **Connect to Git** → เลือก repo
-3. ตั้งค่า build
-   - Framework preset: `None`
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-4. **Save and Deploy** → ได้เว็บที่ `https://<ชื่อโปรเจกต์>.pages.dev`
+```bash
+npm run deploy     # build แล้วอัปโหลดขึ้น Cloudflare ด้วย Wrangler
+```
 
-ต่อจากนี้ทุกครั้งที่ push ขึ้น branch `main` เว็บจะอัปเดตเอง (เวอร์ชัน Node อ่านจากไฟล์ `.nvmrc`)
+- ครั้งแรกบนเครื่องใหม่ให้รัน `npx wrangler login` ก่อน (เข้าสู่ระบบบัญชี Cloudflare ผ่านเบราว์เซอร์)
+- ตั้งค่าอยู่ใน `wrangler.jsonc` — **อย่าเปลี่ยน `name`** (`v-cat`) เพราะเป็นส่วนหนึ่งของ URL ที่ QR Code ชี้อยู่
+- ใช้ Cloudflare Workers (static assets) ซึ่งเป็นรุ่นใหม่ของ Cloudflare Pages · ฟรี
+- (ไม่บังคับ) ให้ deploy อัตโนมัติทุกครั้งที่ push ขึ้น GitHub: Cloudflare Dashboard → **Workers & Pages → v-cat → Settings → Build → Connect** → เลือก repo แล้วตั้ง Build command เป็น `npm run build` และ Deploy command เป็น `npx wrangler deploy`
 
 ### GitHub Pages (ทางเลือก)
 
@@ -56,20 +58,20 @@ npm run check      # ตรวจ TypeScript (ไม่บังคับ)
 2. push ขึ้น `main` → workflow `.github/workflows/deploy-github-pages.yml` จะ build และ deploy ให้
 3. เว็บอยู่ที่ `https://<user>.github.io/<repo>/` เช่น `https://nk-kyuu.github.io/v-cat/`
 
-ถ้าใช้ Cloudflare อย่างเดียว ไม่ต้องตั้งค่าอะไรเพิ่ม workflow นี้จะแค่ build เพื่อตรวจว่าไม่มี error และข้ามการ deploy
+ถ้าใช้ Cloudflare อย่างเดียว ไม่ต้องตั้งค่าอะไรเพิ่ม workflow นี้จะแค่ build เพื่อตรวจว่าไม่มี error และข้ามการ deploy ไปยัง GitHub Pages
 
 ## 5. ตั้ง Custom Domain
 
-- **Cloudflare Pages:** เข้าโปรเจกต์ → **Custom domains** → **Set up a custom domain** → ใส่โดเมน เช่น `book.example.com` แล้วทำตามขั้นตอน DNS ที่หน้าจอบอก
+- **Cloudflare:** เพิ่มโดเมนเข้า Cloudflare ก่อน (ใช้ DNS ของ Cloudflare) จากนั้น **Workers & Pages → v-cat → Settings → Domains & Routes → Add → Custom domain** → ใส่โดเมน เช่น `book.example.com`
 - **GitHub Pages:** **Settings → Pages → Custom domain** → ใส่โดเมน แล้วตั้ง DNS แบบ `CNAME` ไปที่ `<user>.github.io`
 
-QR Code สร้างจาก URL ที่ผู้ใช้เปิดอยู่ ถ้าอยากให้ QR ชี้ไปที่โดเมนใหม่เสมอ (แม้เปิดจาก `.pages.dev`) ให้ใส่ใน `book.config.ts`
+QR Code สร้างจาก URL ที่ผู้ใช้เปิดอยู่ ถ้าอยากให้ QR ชี้ไปที่โดเมนใหม่เสมอ (แม้เปิดจาก `.workers.dev`) ให้ใส่ใน `book.config.ts`
 
 ```ts
 shareUrl: 'https://book.example.com/',
 ```
 
-QR ที่พิมพ์ไปแล้วจากที่อยู่เดิม (`.pages.dev` / `.github.io`) ยังใช้ได้ ตราบใดที่ยังไม่ลบโปรเจกต์เดิม
+QR ที่พิมพ์ไปแล้วจากที่อยู่เดิม (`.workers.dev` / `.github.io`) ยังใช้ได้ ตราบใดที่ยังไม่ลบโปรเจกต์เดิม
 
 ## วิธีอ่าน
 
