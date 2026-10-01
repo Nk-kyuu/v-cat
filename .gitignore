@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vite/
+
+# The book itself lives at public/book.pdf — other PDFs in the project root are not published
+/*.pdf

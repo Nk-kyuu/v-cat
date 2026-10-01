@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>ไม่พบหน้านี้</title>
+    <style>
+      html { height: 100%; background: #060e1a; }
+      body {
+        display: grid; place-content: center; gap: 12px; min-height: 100%; margin: 0; padding: 24px;
+        font-family: system-ui, -apple-system, 'Segoe UI', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+        text-align: center; color: #f3eee3;
+        background: radial-gradient(900px 520px at 50% 40%, rgb(214 176 106 / 0.08), transparent 65%), linear-gradient(#0b1729, #060e1a);
+      }
+      h1 { margin: 0; font-size: 22px; font-weight: 600; }
+      p { margin: 0; color: rgb(243 238 227 / 0.7); line-height: 1.7; }
+      a { justify-self: center; margin-top: 10px; padding: 11px 22px; border-radius: 999px; background: #d6b06a; color: #1d160a; font-weight: 600; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <h1>ไม่พบหน้านี้</h1>
+    <p>ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว</p>
+    <a id="home" href="/">กลับไปที่หนังสือ</a>
+    <script>
+      // GitHub Pages project sites live under /<repo>/
+      if (/\.github\.io$/.test(location.hostname)) {
+        var repo = location.pathname.split('/')[1]
+        if (repo) document.getElementById('home').href = '/' + repo + '/'
+      }
+    </script>
+  </body>
+</html>

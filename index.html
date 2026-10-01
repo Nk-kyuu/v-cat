@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%BOOK_TITLE%</title>
+    <meta name="description" content="%BOOK_DESCRIPTION%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%BOOK_TITLE%" />
+    <meta property="og:description" content="%BOOK_DESCRIPTION%" />
+    <meta name="theme-color" content="#0b1729" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Shown if the browser cannot run the reader at all (very old browser / blocked script).
+      window.__bookFail = function () {
+        if (window.__bookStarted) return
+        var el = document.getElementById('loader-text')
+        if (el) el.innerHTML = 'เบราว์เซอร์นี้ไม่รองรับการอ่านแบบหนังสือ<br />กรุณาอัปเดตเบราว์เซอร์ หรือ <a href="%BOOK_PDF%">เปิดไฟล์ PDF โดยตรง</a>'
+        document.documentElement.classList.add('is-unsupported')
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.filename && /\.(m?js|ts)(\?|$)/.test(e.filename)) window.__bookFail()
+      })
+    </script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.1 5.3 7.6 4.6 4.5 4.6v12.9c3.1 0 5.6.7 7.5 2 1.9-1.3 4.4-2 7.5-2V4.6c-3.1 0-5.6.7-7.5 2Z" /><path d="M12 6.6v12.9" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1.4" /><rect x="13.5" y="4.5" width="6" height="6" rx="1.4" /><rect x="4.5" y="13.5" width="6" height="6" rx="1.4" /><rect x="13.5" y="13.5" width="6" height="6" rx="1.4" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+      <symbol id="i-first" viewBox="0 0 24 24"><path d="M16.5 6.5 11 12l5.5 5.5M7.5 6.5v11" /></symbol>
+      <symbol id="i-last" viewBox="0 0 24 24"><path d="M7.5 6.5 13 12l-5.5 5.5M16.5 6.5v11" /></symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.25" /><path d="m15.2 15.2 4.3 4.3M10.5 8v5M8 10.5h5" /></symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.25" /><path d="m15.2 15.2 4.3 4.3M8 10.5h5" /></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.5 9V5.5a1 1 0 0 1 1-1H9M15 4.5h3.5a1 1 0 0 1 1 1V9M19.5 15v3.5a1 1 0 0 1-1 1H15M9 19.5H5.5a1 1 0 0 1-1-1V15" /></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4.5V8a1 1 0 0 1-1 1H4.5M19.5 9H16a1 1 0 0 1-1-1V4.5M15 19.5V16a1 1 0 0 1 1-1h3.5M4.5 15H8a1 1 0 0 1 1 1v3.5" /></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="5.5" height="5.5" rx="1" /><rect x="14" y="4.5" width="5.5" height="5.5" rx="1" /><rect x="4.5" y="14" width="5.5" height="5.5" rx="1" /><path d="M14 14h2.5v2.5H14zM17 17h2.5v2.5H17zM14 19.5h.01M19.5 14h.01" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v10.5M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.75v5M12 16.25h.01" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5V9H15" /></symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-book" /></svg>
+        <div class="brand__text">
+          <h1 class="brand__title" id="book-title">%BOOK_TITLE%</h1>
+          <p class="brand__meta" id="book-meta"></p>
+        </div>
+      </div>
+      <button class="share-btn" id="btn-share" type="button" aria-haspopup="dialog" disabled>
+        <svg aria-hidden="true"><use href="#i-qr" /></svg>
+        <span>QR Code</span>
+      </button>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="loader" id="loader" role="status">
+        <div class="loader__book" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="loader__text" id="loader-text">กำลังเปิดหนังสือ…</p>
+        <div class="loader__bar" aria-hidden="true"><span id="loader-bar"></span></div>
+      </div>
+
+      <div class="book" id="book" role="region" aria-label="หนังสือ" aria-roledescription="หนังสือพลิกหน้า"></div>
+
+      <button class="side-nav side-nav--prev" id="side-prev" type="button" aria-label="หน้าก่อนหน้า" disabled>
+        <svg aria-hidden="true"><use href="#i-prev" /></svg>
+      </button>
+      <button class="side-nav side-nav--next" id="side-next" type="button" aria-label="หน้าถัดไป" disabled>
+        <svg aria-hidden="true"><use href="#i-next" /></svg>
+      </button>
+
+      <div class="zoom" id="zoom" hidden>
+        <div class="zoom__scroller" id="zoom-scroller">
+          <div class="zoom__content" id="zoom-content"></div>
+        </div>
+        <div class="zoom__level" id="zoom-level" aria-hidden="true"></div>
+        <button class="btn zoom__close" id="zoom-close" type="button" aria-label="ออกจากโหมดขยาย" title="ออกจากโหมดขยาย (Esc)">
+          <svg aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <section class="notice" id="notice" role="alert" hidden>
+        <div class="notice__icon"><svg aria-hidden="true"><use href="#i-alert" /></svg></div>
+        <h2 class="notice__title" id="notice-title"></h2>
+        <p class="notice__text" id="notice-text"></p>
+        <p class="notice__hint" id="notice-hint" hidden></p>
+        <div class="notice__actions" id="notice-actions"></div>
+      </section>
+    </main>
+
+    <div class="dock">
+      <nav class="toolbar" id="toolbar" aria-label="ควบคุมการอ่าน">
+        <div class="toolbar__progress" aria-hidden="true"><span id="progress"></span></div>
+        <button class="btn" id="btn-thumbs" type="button" aria-label="ภาพย่อทุกหน้า" title="ภาพย่อทุกหน้า (T)" aria-haspopup="dialog" disabled>
+          <svg aria-hidden="true"><use href="#i-grid" /></svg>
+        </button>
+        <span class="toolbar__sep" aria-hidden="true"></span>
+        <button class="btn hide-sm" id="btn-first" type="button" aria-label="หน้าแรก" title="หน้าแรก (Home)" disabled>
+          <svg aria-hidden="true"><use href="#i-first" /></svg>
+        </button>
+        <button class="btn" id="btn-prev" type="button" aria-label="หน้าก่อนหน้า" title="หน้าก่อนหน้า (←)" disabled>
+          <svg aria-hidden="true"><use href="#i-prev" /></svg>
+        </button>
+        <div class="pager">
+          <input class="pager__input" id="page-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="หน้าปัจจุบัน — พิมพ์เลขหน้าแล้วกด Enter เพื่อไปหน้านั้น" value="–" disabled />
+          <span class="pager__total">/ <span id="page-total">–</span></span>
+        </div>
+        <button class="btn" id="btn-next" type="button" aria-label="หน้าถัดไป" title="หน้าถัดไป (→)" disabled>
+          <svg aria-hidden="true"><use href="#i-next" /></svg>
+        </button>
+        <button class="btn hide-sm" id="btn-last" type="button" aria-label="หน้าสุดท้าย" title="หน้าสุดท้าย (End)" disabled>
+          <svg aria-hidden="true"><use href="#i-last" /></svg>
+        </button>
+        <span class="toolbar__sep" aria-hidden="true"></span>
+        <button class="btn" id="btn-zoom-out" type="button" aria-label="ย่อ" title="ย่อ (−)" disabled>
+          <svg aria-hidden="true"><use href="#i-zoom-out" /></svg>
+        </button>
+        <button class="btn" id="btn-zoom-in" type="button" aria-label="ขยาย" title="ขยาย (+)" disabled>
+          <svg aria-hidden="true"><use href="#i-zoom-in" /></svg>
+        </button>
+        <button class="btn" id="btn-fullscreen" type="button" aria-label="เต็มจอ" title="เต็มจอ (F)" disabled>
+          <svg aria-hidden="true"><use href="#i-expand" /></svg>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer__panel">
+        <div class="drawer__head">
+          <h2 id="drawer-title">หน้าทั้งหมด</h2>
+          <button class="btn" type="button" data-close aria-label="ปิด">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="drawer__tabs" id="drawer-tabs" role="tablist" hidden>
+          <button type="button" role="tab" id="tab-pages" aria-controls="thumbs" aria-selected="true">ภาพย่อ</button>
+          <button type="button" role="tab" id="tab-outline" aria-controls="outline" aria-selected="false" tabindex="-1">สารบัญ</button>
+        </div>
+        <div class="drawer__body" id="drawer-body">
+          <ol class="thumbs" id="thumbs" role="tabpanel" aria-labelledby="tab-pages"></ol>
+          <nav class="outline" id="outline" role="tabpanel" aria-labelledby="tab-outline" hidden></nav>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="share-dialog" aria-labelledby="share-title">
+      <div class="sheet__card">
+        <button class="btn sheet__close" type="button" data-close aria-label="ปิด">
+          <svg aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <h2 id="share-title">QR Code ของหนังสือเล่มนี้</h2>
+        <p class="sheet__lead">สแกนด้วยกล้องมือถือเพื่อเปิดอ่านได้ทันที</p>
+        <div class="qr" id="qr-box" role="img" aria-label="QR Code ลิงก์ของหนังสือ"></div>
+        <div class="share-url">
+          <input id="share-url" type="text" readonly aria-label="ลิงก์ของหนังสือ" />
+          <button type="button" id="btn-copy">
+            <svg aria-hidden="true"><use href="#i-copy" /></svg><span>คัดลอก</span>
+          </button>
+        </div>
+        <button class="button button--navy" type="button" id="btn-download-qr">
+          <svg aria-hidden="true"><use href="#i-download" /></svg>
+          ดาวน์โหลด QR Code (PNG)
+        </button>
+      </div>
+    </dialog>
+
+    <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+    <noscript><p class="noscript">กรุณาเปิดใช้งาน JavaScript เพื่ออ่านหนังสือเล่มนี้ หรือ <a href="%BOOK_PDF%">เปิดไฟล์ PDF โดยตรง</a></p></noscript>
+    <script nomodule>window.__bookFail()</script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
