@@ -34,7 +34,7 @@
 ## 3. Stack & commands
 
 Vite 8 (rolldown) · TypeScript 7 (`tsc` native) · pdfjs-dist 6 (legacy build) · page-flip 2.0.7 · qrcode 1.5 ·
-@fontsource/ibm-plex-sans-thai. Node ≥ 22.12 (`.nvmrc` = 22).
+@fontsource/ibm-plex-sans-thai · wrangler 4.146.0 (dev, exact). Node ≥ 22.12 (`.nvmrc` = 22).
 
 | Command | |
 | --- | --- |
@@ -42,7 +42,7 @@ Vite 8 (rolldown) · TypeScript 7 (`tsc` native) · pdfjs-dist 6 (legacy build) 
 | `npm run build` | `dist/` (no type-check, so hosting builds stay simple) |
 | `npm run preview` | serve `dist/` :4173 |
 | `npm run check` | `tsc --noEmit` |
-| `npm run deploy` | build + `npx wrangler@4 deploy` (needs `npx wrangler login` once per machine). Wrangler is deliberately not a devDependency (keeps installs light). |
+| `npm run deploy` | build + `wrangler deploy` (needs `npx wrangler login` once per machine). Wrangler is an exact-pinned devDependency so the tool that runs with Cloudflare credentials is lockfile/integrity-pinned — bump it deliberately. |
 
 No automated test suite. Verified manually with headless Chrome (puppeteer) across phone/tablet/desktop sizes,
 touch, keyboard, zoom, QR decode, error states, sub-folder hosting.
