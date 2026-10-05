@@ -3,7 +3,7 @@
 เว็บอ่านหนังสือแบบพลิกหน้าจาก PDF ไฟล์เดียว เป็น static website (ไม่มี backend / database)
 deploy ฟรีได้ทั้ง Cloudflare และ GitHub Pages
 
-**เว็บออนไลน์อยู่ที่ https://v-cat.tinysteps.workers.dev** (Cloudflare)
+**เว็บออนไลน์อยู่ที่ https://v-cat.pages.dev** (Cloudflare Pages)
 
 ```
 public/book.pdf     ← ไฟล์หนังสือ (เปลี่ยนไฟล์นี้ไฟล์เดียว)
@@ -41,16 +41,15 @@ npm run check      # ตรวจ TypeScript (ไม่บังคับ)
 
 ## 4. Deploy
 
-### Cloudflare (ใช้อยู่ตอนนี้)
+### Cloudflare Pages (ใช้อยู่ตอนนี้)
 
 ```bash
-npm run deploy     # build แล้วอัปโหลดขึ้น Cloudflare ด้วย Wrangler
+npm run deploy     # build แล้วอัปโหลดขึ้น Cloudflare Pages ด้วย Wrangler
 ```
 
 - ครั้งแรกบนเครื่องใหม่ให้รัน `npx wrangler login` ก่อน (เข้าสู่ระบบบัญชี Cloudflare ผ่านเบราว์เซอร์)
-- ตั้งค่าอยู่ใน `wrangler.jsonc` — **อย่าเปลี่ยน `name`** (`v-cat`) เพราะเป็นส่วนหนึ่งของ URL ที่ QR Code ชี้อยู่
-- ใช้ Cloudflare Workers (static assets) ซึ่งเป็นรุ่นใหม่ของ Cloudflare Pages · ฟรี
-- (ไม่บังคับ) ให้ deploy อัตโนมัติทุกครั้งที่ push ขึ้น GitHub: Cloudflare Dashboard → **Workers & Pages → v-cat → Settings → Build → Connect** → เลือก repo แล้วตั้ง Build command เป็น `npm run build` และ Deploy command เป็น `npx wrangler deploy`
+- ตั้งค่าอยู่ใน `wrangler.jsonc` — **อย่าเปลี่ยน `name`** (`v-cat`) เพราะเป็นส่วนหนึ่งของ URL `v-cat.pages.dev` ที่ QR Code ชี้อยู่
+- โปรเจกต์ Pages นี้สร้างแบบอัปโหลดตรง จึงกดเชื่อม GitHub ใน Dashboard ไม่ได้ ถ้าภายหลังอยากให้ deploy เองทุกครั้งที่ push ต้องเพิ่ม GitHub Actions ที่ใช้ Cloudflare API token
 
 ### GitHub Pages (ทางเลือก)
 
@@ -62,16 +61,16 @@ npm run deploy     # build แล้วอัปโหลดขึ้น Cloudfl
 
 ## 5. ตั้ง Custom Domain
 
-- **Cloudflare:** เพิ่มโดเมนเข้า Cloudflare ก่อน (ใช้ DNS ของ Cloudflare) จากนั้น **Workers & Pages → v-cat → Settings → Domains & Routes → Add → Custom domain** → ใส่โดเมน เช่น `book.example.com`
+- **Cloudflare Pages:** Dashboard → **Workers & Pages → v-cat → Custom domains → Set up a custom domain** → ใส่โดเมน เช่น `book.example.com` แล้วทำตามขั้นตอน DNS ที่หน้าจอบอก (โดเมนหลักแบบไม่มี subdomain ต้องใช้ DNS ของ Cloudflare)
 - **GitHub Pages:** **Settings → Pages → Custom domain** → ใส่โดเมน แล้วตั้ง DNS แบบ `CNAME` ไปที่ `<user>.github.io`
 
-QR Code สร้างจาก URL ที่ผู้ใช้เปิดอยู่ ถ้าอยากให้ QR ชี้ไปที่โดเมนใหม่เสมอ (แม้เปิดจาก `.workers.dev`) ให้ใส่ใน `book.config.ts`
+QR Code สร้างจาก URL ที่ผู้ใช้เปิดอยู่ ถ้าอยากให้ QR ชี้ไปที่โดเมนใหม่เสมอ (แม้เปิดจาก `.pages.dev`) ให้ใส่ใน `book.config.ts`
 
 ```ts
 shareUrl: 'https://book.example.com/',
 ```
 
-QR ที่พิมพ์ไปแล้วจากที่อยู่เดิม (`.workers.dev` / `.github.io`) ยังใช้ได้ ตราบใดที่ยังไม่ลบโปรเจกต์เดิม
+QR ที่พิมพ์ไปแล้วจากที่อยู่เดิม (`v-cat.pages.dev` / `.github.io`) ยังใช้ได้ ตราบใดที่ยังไม่ลบโปรเจกต์เดิม
 
 ## วิธีอ่าน
 

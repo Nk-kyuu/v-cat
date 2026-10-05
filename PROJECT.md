@@ -27,7 +27,7 @@
 | `src/share.ts` | QR dialog, copy link, PNG download (qrcode lib is lazy-loaded). |
 | `src/view.ts`, `src/dom.ts`, `src/env.d.ts` | View interface, DOM helpers, globals + page-flip type declarations. |
 | `vite.config.js` | `base: './'`, PDF content hash → `__PDF_VERSION__`, HTML placeholders, copies pdf.js data to `dist/pdfjs/`. |
-| `wrangler.jsonc` | Cloudflare deploy (Workers static assets): name `v-cat` (= URL in printed QRs — never rename), `assets.directory: ./dist`, `not_found_handling: 404-page`. |
+| `wrangler.jsonc` | Cloudflare **Pages** deploy config: project `v-cat` (= `v-cat.pages.dev`, the URL in printed QRs — never rename), `pages_build_output_dir: ./dist`. Pages serves `public/404.html` as a real 404. |
 | `public/_headers`, `public/404.html` | Cache/security headers (honoured by Cloudflare); real 404 so a missing PDF isn't masked by an `index.html` fallback. |
 | `.github/workflows/deploy-github-pages.yml` | Build on push to `main`; deploys only if GitHub Pages is enabled. |
 
@@ -42,7 +42,7 @@ Vite 8 (rolldown) · TypeScript 7 (`tsc` native) · pdfjs-dist 6 (legacy build) 
 | `npm run build` | `dist/` (no type-check, so hosting builds stay simple) |
 | `npm run preview` | serve `dist/` :4173 |
 | `npm run check` | `tsc --noEmit` |
-| `npm run deploy` | build + `wrangler deploy` (needs `npx wrangler login` once per machine). Wrangler is an exact-pinned devDependency so the tool that runs with Cloudflare credentials is lockfile/integrity-pinned — bump it deliberately. |
+| `npm run deploy` | build + `wrangler pages deploy --branch main` (needs `npx wrangler login` once per machine). Wrangler is an exact-pinned devDependency so the tool that runs with Cloudflare credentials is lockfile/integrity-pinned — bump it deliberately. |
 
 No automated test suite. Verified manually with headless Chrome (puppeteer) across phone/tablet/desktop sizes,
 touch, keyboard, zoom, QR decode, error states, sub-folder hosting.
@@ -73,9 +73,13 @@ touch, keyboard, zoom, QR decode, error states, sub-folder hosting.
 ## 6. Status & where to go next
 
 - Done: all requested features, responsive layout, fallbacks, error screens, Cloudflare/GitHub Pages config, README.
-- **Live:** https://v-cat.tinysteps.workers.dev — Cloudflare Workers static assets, Worker `v-cat`, deployed with `npm run deploy`.
+- **Live:** https://v-cat.pages.dev — Cloudflare Pages project `v-cat` (Direct Upload), deployed with `npm run deploy`.
+  The earlier Worker at `v-cat.tinysteps.workers.dev` was deleted (account subdomain looked odd in the URL).
+  New Pages projects are auto-delegated to Workers by wrangler ≥ 4.14x; this one was created with
+  `wrangler pages project create --force` once — later commands target Pages directly, no `--force` needed.
   Cloudflare serves no HTTP range responses there, so pdf.js downloads the whole PDF before page 1 (loader shows %).
 - Wrangler's auto-setup (Oct 2026) tried to add `@cloudflare/vite-plugin` + SPA fallback; removed on purpose — don't re-add.
+- Direct Upload Pages projects can't be linked to Git in the dashboard; deploy-on-push would need a GitHub Action + API token.
 - GitHub: `origin` → `github.com/Nk-kyuu/v-cat` returned "Repository not found" (not created yet or private without
-  local credentials); nothing pushed. Optional next step: connect the repo in Workers Builds for deploy-on-push.
+  local credentials); nothing pushed.
 - Ideas (not requested): Open Graph cover image generated at build, text selection/search layer, PWA offline.

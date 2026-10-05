@@ -1,12 +1,8 @@
-// Cloudflare deploy settings — publish with `npm run deploy`
+// Cloudflare Pages deploy settings — publish with `npm run deploy`
 // (first time on a new computer: `npx wrangler login`)
 {
-  // Worker name = the address https://v-cat.<subdomain>.workers.dev — keep it, printed QR codes point there
+  // Pages project name = the address https://v-cat.pages.dev — keep it, printed QR codes point there
   "name": "v-cat",
-  "compatibility_date": "2026-10-01",
-  "assets": {
-    "directory": "./dist",
-    // serve public/404.html for unknown paths, so a missing book.pdf is reported as "not found"
-    "not_found_handling": "404-page"
-  }
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-10-01"
 }
